@@ -5,6 +5,8 @@ application's process modules, entry points, data and port grants. The host
 admits those entries, runs them under a shared execution budget, and
 supplies mechanisms such as HTTP and SQLite revision storage.
 
+See the [Encounter Feature Benchmark](benchmarks/README.md) for the pinned performance baseline, Rust comparisons, and feature coverage.
+
 ## Four small examples
 
 Build on Linux with Rust 1.88 or newer and SQLite development libraries.
