@@ -1,0 +1,34 @@
+process-module "temple/surface-process-module/2"
+
+process cli.main:
+  assert count(eventInput) <= 1
+    otherwise "Usage: kitchen-sink [open|done|all]"
+  let requested = port text.trim { value = or(at(eventInput, 0), "open") }
+  let spelling = port text.lowerCase { value = requested }
+  let known = includes(["open", "done", "all"], spelling)
+  let status = if(known, spelling, "open")
+  let group = port application.data { name = status }
+  let total = count(group.minutes)
+  let minutes = fold group.minutes as amount using sum = 0:
+    yield sum + amount
+  let notice = if(known, "", "\nUnknown status. Showing open repairs.")
+  let details = if(total, group.rows, ["No matching repairs."])
+  let body = port text.join {
+    values = details
+    separator = "\n"
+  }
+  let remaining = if(group.hasOpen, "work remaining", "no open repairs")
+  let result = f"Repair café | {status}{notice}\n{body}\n{total} repairs, {minutes} min | statuses: {group.statuses} | {remaining}"
+
+process test.report:
+  let report = cli.main(["  ALL  "])
+  let expected = "3 repairs, 85 min"
+  assert and(includes(report, "3. Floor lamp [open]"), includes(report, expected))
+    otherwise f"The full report must number the rows and total their minutes. Received: {report}"
+  let result = true
+
+process test.recovery:
+  let report = cli.main(["unknown"])
+  assert and(includes(report, "Unknown status"), includes(report, "2 repairs, 65 min"))
+    otherwise f"A bad filter must explain the fallback and show open repairs. Received: {report}"
+  let result = true

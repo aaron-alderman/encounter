@@ -17,6 +17,7 @@ pub fn run_stdin(root: &Path, declaration: &str) -> Result<()> {
 pub fn run_lines(root: &Path, declaration: &str) -> Result<()> {
     const LIMIT: usize = 2_000_000;
     let evaluator = Evaluator::load(root, declaration)?;
+    let plan = evaluator.app.has_entry("cli.main").then(|| evaluator.programme.scalar_lines()).flatten();
     let mut input = io::stdin().lock();
     let mut output = io::BufWriter::new(io::stdout().lock());
     let mut line = String::new();
@@ -25,12 +26,22 @@ pub fn run_lines(root: &Path, declaration: &str) -> Result<()> {
         let bytes = (&mut input).take((LIMIT + 1) as u64).read_line(&mut line)?;
         if bytes == 0 { return Ok(()); }
         if bytes > LIMIT { return Err(fail("Encounter input exceeds the read limit")); }
-        let reply = match evaluator.run("cli.main", json!([line.trim_end_matches(['\r', '\n'])])) {
-            Ok(value) => json!({"ok": value}),
-            Err(error) => json!({"error": error.to_string()}),
+        let line = line.trim_end_matches(['\r', '\n']);
+        let reply = match &plan {
+            Some(plan) => plan.run(line, &mut evaluator.meter.clone()),
+            None => evaluator.run("cli.main", json!([line])),
         };
-        serde_json::to_writer(&mut output, &reply)?;
-        writeln!(output)?;
+        match reply {
+            Ok(value) => {
+                output.write_all(b"{\"ok\":")?;
+                serde_json::to_writer(&mut output, &value)?;
+            }
+            Err(error) => {
+                output.write_all(b"{\"error\":")?;
+                serde_json::to_writer(&mut output, &error.to_string())?;
+            }
+        }
+        output.write_all(b"}\n")?;
         output.flush()?;
     }
 }

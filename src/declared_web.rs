@@ -1,5 +1,5 @@
 // Shared HTTP adapter for the declared app.newSession/app.request/ui.styles ABI.
-use crate::{Result, application::Application, attachment::Mount, browser_release::LiveClientPins, fail, http, image::{self, LoadedImage}, launch::Launch, live::{Live, Model, Subscriber}, websocket, operator::Operators, process::{Meter, Programme}, store::Store, nonce::nonce};
+use crate::{Result, application::Application, attachment::Mount, browser_release::LiveClientPins, fail, http, image::{self, LoadedImage, LoadedStyles}, launch::Launch, live::{Live, Model, Subscriber}, websocket, operator::Operators, process::{Meter, Programme}, store::Store, nonce::nonce};
 use serde_json::{Value, json};
 use std::{cell::RefCell, collections::{BTreeMap, BTreeSet}, path::Path, time::{SystemTime, UNIX_EPOCH}};
 
@@ -14,7 +14,9 @@ pub fn serve(root: &Path, declaration: &str, directory: &Path, port: u16) -> Res
     let app = Application::load(root, declaration)?;
     let mut meter = Meter::new(20_000_000);
     let programme = app.admit_browser(&mut meter)?;
-    serve_programme(app, programme, meter, directory, port, None, None, Model::Off, false, LiveClientPins::default())
+    let entry = if app.uses_native_startup() { app.resolved_browser_styles_entry()? } else { app.browser_styles_entry() };
+    let styles = LoadedStyles::AtBoot(entry.to_owned());
+    serve_programme(app, programme, meter, directory, port, None, None, Model::Off, false, LiveClientPins::default(), styles)
 }
 
 pub fn serve_launch(launch: Launch) -> Result<()> {
@@ -35,7 +37,8 @@ pub(crate) fn serve_shop_image(image: LoadedImage, directory: &Path, port: u16, 
 }
 
 fn serve_bound_image(mut image: LoadedImage, directory: &Path, port: u16, attachment_root: Option<&Path>, operators: Option<&Path>, live_model: Model, gateway_identity: bool, shop_principals: Option<&[&str]>, clients: LiveClientPins) -> Result<()> {
-    image.app.bind_browser(&mut image.programme)?;
+    let styles = image.browser_styles.ok_or_else(|| fail("the image does not declare a native browser application"))?;
+    image.app.bind_browser_entry(&mut image.programme, styles.entry())?;
     if let Some(principals) = shop_principals {
         image.programme.bind_dataset("shop-access".to_owned(), json!(principals));
     }
@@ -48,12 +51,12 @@ fn serve_bound_image(mut image: LoadedImage, directory: &Path, port: u16, attach
         }
         Some(Mount::open(root)?)
     } else { None };
-    serve_programme(image.app, image.programme, image.meter, directory, port, mount, operators.map(Operators::read).transpose()?, live_model, gateway_identity, clients)
+    serve_programme(image.app, image.programme, image.meter, directory, port, mount, operators.map(Operators::read).transpose()?, live_model, gateway_identity, clients, styles)
 }
 
 fn serve_programme(app: Application, mut programme: Programme, meter: Meter,
     directory: &Path, port: u16, mount: Option<Mount>, operators: Option<Operators>, live_model: Model, gateway_identity: bool,
-    clients: LiveClientPins) -> Result<()>
+    clients: LiveClientPins, browser_styles: LoadedStyles) -> Result<()>
 {
     let live_enabled = !matches!(live_model, Model::Off);
     if live_enabled && (operators.is_none() || ["app.events", "app.agentNext", "app.agentResult"]
@@ -72,8 +75,11 @@ fn serve_programme(app: Application, mut programme: Programme, meter: Meter,
     }
     let events_script = live_enabled.then(|| crate::process::browser_wasm::live_events_script(clients.events.as_ref())).transpose()?;
     let canvas_script = canvas_enabled.then(|| crate::process::browser_wasm::canvas_script(clients.canvas.as_ref())).transpose()?;
-    let styles = programme.run(app.browser_styles_entry(), Value::Null, &mut meter.clone())?;
-    let styles = styles.as_str().ok_or_else(|| fail("expected stylesheet text"))?;
+    let styles = match browser_styles {
+        LoadedStyles::Prepared { text, .. } => text,
+        LoadedStyles::AtBoot(entry) => app.render_browser_styles(&programme, &entry, &mut meter.clone())?,
+    };
+    let styles = styles.as_str();
     programme.bind_attachment(mount.clone());
     if let Some(operators) = &operators {
         programme.bind_reflection_operators(operators.roles());

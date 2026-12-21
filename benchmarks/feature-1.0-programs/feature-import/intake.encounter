@@ -1,0 +1,78 @@
+process-module "temple/surface-process-module/2"
+
+process intake.import:
+  let rows = port csv.read { text = eventInput }
+  let header = at(rows, 0)
+  assert and(count(rows), eq(header.cells, ["sku", "status", "quantity", "note"]))
+    otherwise "Expected inventory header."
+  let facts = port application.data { name = "statuses" }
+  let statuses = map(facts, "fact", fact.s)
+  let outcomes = fold rows as row using collected = []:
+    let outcome = []
+    when row.line > 1:
+      try:
+        let cells = row.cells
+        assert count(cells) == 4
+          otherwise "wrong cell count"
+        let sku = port text.trim { value = at(cells, 0) }
+        let code = port text.matches {
+          value = sku
+          pattern = "^[a-z][a-z0-9-]*$"
+        }
+        assert code
+          otherwise "invalid SKU"
+        let spelling = port text.trim { value = at(cells, 1) }
+        let status = port text.lowerCase { value = spelling }
+        assert includes(statuses, status)
+          otherwise "invalid status"
+        let raw = at(cells, 2)
+        let quantity = port number.parse {
+          value = raw
+          radix = 10
+        }
+        let natural = port number.isNatural { value = quantity }
+        assert and(natural, eq(raw, concat(quantity)), quantity <= 1000000)
+          otherwise "invalid quantity"
+        let item = {
+          sku = sku
+          status = status
+          quantity = quantity
+          note = at(cells, 3)
+        }
+        let outcome = {
+          line = row.line
+          reply = item
+          entry = [sku, row.line]
+        }
+      catch fault:
+        let outcome = {
+          line = row.line
+          entry = ["", row.line]
+          reply = [f"{row.line}:{fault.message}"]
+        }
+      let outcome = [outcome]
+    yield append(collected, outcome)
+  let tally = count(outcomes)
+  let firstLine = port record.fromEntries {
+    entries = map(range(tally), "index", at(at(outcomes, tally - index), "entry"))
+  }
+  let resolved = map(outcomes, "row",
+    if(isArray(row.reply), row.reply,
+      if(eq(at(firstLine, row.reply.sku), row.line), row.reply, [f"{row.line}:duplicate SKU"])))
+  let items = filter(resolved, "row", not(isArray(row)))
+  let rejected = map(filter(resolved, "row", isArray(row)), "row", at(row, 0))
+  let units = fold items as item using sum = 0:
+    yield sum + item.quantity
+  let labels = distinct(map(items, "item", item.status))
+  let statusText = port text.join {
+    values = labels
+    separator = "|"
+  }
+  let result = {
+    items = items
+    rejected = rejected
+    units = units
+    labels = statusText
+    allPositive = every(items, "item", item.quantity > 0)
+    hasOpen = some(items, "item", eq(item.status, "open"))
+  }
