@@ -1,0 +1,851 @@
+{
+  "schema": "encounter/feature-benchmark-source-baseline/1",
+  "source_commit": "66231a6623250d51bfdaa6a5bb738e83c4e061c0",
+  "source_tree": "420c9d5d5f471889ce7aefa5e9a78c7bb79a9307",
+  "platform_commit": "b4ac3fb878c05aa58c78ad86b939169cc1e7b544",
+  "host": {
+    "arch": "x86_64",
+    "cpu_model": "AMD EPYC 4245P 6-Core Processor",
+    "cpu_affinity": [
+      7
+    ],
+    "kernel": "7.0.0-48-generic"
+  },
+  "protocol": "Fresh subprocess per sample, warmed filesystem by preflight, validation outside timing.",
+  "trials": 15,
+  "workers": 1,
+  "qualified_cases": 52,
+  "feature_checks": 74,
+  "manifest_sha256": "3936b74c4ec29b7bf7b9d2ff7549bc06d58ae7fda16d5079fb3bf1397446602d",
+  "pins_sha256": "172948e5964a7a6b64e85dab4189b46e57b88a70a9c1cd42fe0a8bb84bc10d6b",
+  "raw_report_sha256": "47da788b706ea68a85398ac40da87ed038b29f5e7878fc581ea939b787457f5e",
+  "changed_artifact_pins": {
+    "artifacts/bin/encounter-hosted": "8695a15f55712220daf83e5a86b097d5d7688bee9aac3545d2d2bf2e905b6d2d",
+    "workloads/toolchain/build.expected.json": "df6a75aa9f840aa41121287f263fca8ca9ab30a5d0102d0805d17f9678db4117"
+  },
+  "rust_comparisons": [
+    {
+      "workload": "applications.repair-cafe.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 4096,
+      "encounter_ms": 15.701171,
+      "rust_ms": 7.533352,
+      "ratio": 2.084221074496453,
+      "expected_sha256": "8270dc189983f8884f27bf100384acc2c3519bf9a0cb08159230502da7a2f232"
+    },
+    {
+      "workload": "features.import.64.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 32,
+      "encounter_ms": 8.671083,
+      "rust_ms": 4.191913,
+      "ratio": 2.0685264698957253,
+      "expected_sha256": "5c4c9264c623fb117891bbada1cb10c40af9d7e8adf695ed0111c34103493ef5"
+    },
+    {
+      "workload": "features.import.16.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 32,
+      "encounter_ms": 4.28662,
+      "rust_ms": 2.355742,
+      "ratio": 1.8196474826190645,
+      "expected_sha256": "05d4a4650857190555942f746dcf02978952d4a7a74eeab3b562e04acff0fa05"
+    },
+    {
+      "workload": "applications.life-board.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 4096,
+      "encounter_ms": 10.940524,
+      "rust_ms": 6.047268,
+      "ratio": 1.8091680408409219,
+      "expected_sha256": "39f462016dbf08801c6e0ae5ab518678b6b38e14e0f729e57e314b5940269863"
+    },
+    {
+      "workload": "features.import.16.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.638994,
+      "rust_ms": 1.578777,
+      "ratio": 1.6715432261807714,
+      "expected_sha256": "95435be1f24b6fde769b475dab3e7c86410b002e3431f5eaf4e2e02dc8c7da06"
+    },
+    {
+      "workload": "applications.north-river-256.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 256,
+      "encounter_ms": 44.35779,
+      "rust_ms": 27.420033,
+      "ratio": 1.6177146832755454,
+      "expected_sha256": "a21d01eaca9a436dae367747257d0849b4878fac5cb9d62e78a4bff5d3378f6a"
+    },
+    {
+      "workload": "applications.life-board.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 1,
+      "encounter_ms": 2.403382,
+      "rust_ms": 1.508716,
+      "ratio": 1.5929982846340864,
+      "expected_sha256": "6179e52de2d0c0474431ee8ca97c5949410e2dad736558b7e393fc1193bdb657"
+    },
+    {
+      "workload": "applications.repair-cafe.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 1,
+      "encounter_ms": 2.71743,
+      "rust_ms": 1.715474,
+      "ratio": 1.5840694758416622,
+      "expected_sha256": "f6908f52c1af60fffbe55963f0ffdac20e0ac01820637c0a8ea13359ee3f32a9"
+    },
+    {
+      "workload": "kernels.histogram.32.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.41285,
+      "rust_ms": 1.526008,
+      "ratio": 1.581151606020414,
+      "expected_sha256": "ed9537b616d7f34c1f66dc321f2c7124545df99472aa218a6f5c57620a286e44"
+    },
+    {
+      "workload": "features.matrix.4.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.438999,
+      "rust_ms": 1.553169,
+      "ratio": 1.5703371622791853,
+      "expected_sha256": "3c9d55a391d42778a40578f4dcb9469e7b1f6c87f5183ed7bd87f62830424c9a"
+    },
+    {
+      "workload": "applications.north-river-256.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 1,
+      "encounter_ms": 2.614046,
+      "rust_ms": 1.669257,
+      "ratio": 1.565993732540885,
+      "expected_sha256": "842309205b0c0fb13488fbf6741bf8a9fd8d49881a7a665033729362ebe711fc"
+    },
+    {
+      "workload": "features.import.64.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.430533,
+      "rust_ms": 1.561626,
+      "ratio": 1.5564117144565985,
+      "expected_sha256": "ca6a94c308c2bc96c8f97633b52e953bbbc06c1c968df248e10a70dd67e30cdf"
+    },
+    {
+      "workload": "applications.north-river-16.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 1024,
+      "encounter_ms": 19.216346,
+      "rust_ms": 12.38518,
+      "ratio": 1.5515596866577637,
+      "expected_sha256": "2783fcfda7bfc9485c1f3225ee5e99873b7d288c1d8c598cb4fc8dba3567a658"
+    },
+    {
+      "workload": "kernels.histogram.4096.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 48,
+      "encounter_ms": 60.887093,
+      "rust_ms": 39.820001,
+      "ratio": 1.5290580479895017,
+      "expected_sha256": "1f2c7d9ad5307d857e752fdd32c5fbc890e4a13054218606edfae802f1fe18c5"
+    },
+    {
+      "workload": "applications.north-river-16.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-app",
+      "operations": 1,
+      "encounter_ms": 2.249073,
+      "rust_ms": 1.475634,
+      "ratio": 1.5241401323092314,
+      "expected_sha256": "842309205b0c0fb13488fbf6741bf8a9fd8d49881a7a665033729362ebe711fc"
+    },
+    {
+      "workload": "kernels.reduce.32.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.313914,
+      "rust_ms": 1.52182,
+      "ratio": 1.5204912538933646,
+      "expected_sha256": "125fe8a3acbabbf8ddcbc803aa8756c04a6f0910b7611c3d8889ffe74d262c2e"
+    },
+    {
+      "workload": "features.matrix.4.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 24,
+      "encounter_ms": 2.294127,
+      "rust_ms": 1.550835,
+      "ratio": 1.4792850303223748,
+      "expected_sha256": "bb70838bd88bf0c593d0c53ef83c870a9248e733ef5fef0152d477502cc8cb60"
+    },
+    {
+      "workload": "kernels.reduce.32.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 48,
+      "encounter_ms": 2.775329,
+      "rust_ms": 1.88993,
+      "ratio": 1.4684824305662114,
+      "expected_sha256": "0c30d5fd8006998af05ddfe09317a209d59fce2f5a234f6c8636c992dd939886"
+    },
+    {
+      "workload": "features.matrix.12.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.079555,
+      "rust_ms": 1.439066,
+      "ratio": 1.445072706880713,
+      "expected_sha256": "6e396cd66e44ac5a429850fb9a6f2e81e3298de8a5d5f9dd686b3c4efcc70135"
+    },
+    {
+      "workload": "features.matrix.24.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.076991,
+      "rust_ms": 1.44101,
+      "ratio": 1.4413439185016066,
+      "expected_sha256": "1128a383f02a5d491aac8bb1a9fce86cb0245ae0de73e1e76e56f464c4356dc9"
+    },
+    {
+      "workload": "kernels.reduce.512.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.270563,
+      "rust_ms": 1.58019,
+      "ratio": 1.4368923990153084,
+      "expected_sha256": "a80d104627625af27fe10b0219d2b213a3a41e64e49ac03f83780f2c28e8d2f0"
+    },
+    {
+      "workload": "features.exchange.3.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-exchange",
+      "operations": 1,
+      "encounter_ms": 2.226771,
+      "rust_ms": 1.559962,
+      "ratio": 1.4274520789608975,
+      "expected_sha256": "cf220e5f758f162952b780b274df904c13fdc412687a18e849278984305abd32"
+    },
+    {
+      "workload": "features.matrix.24.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 24,
+      "encounter_ms": 2.848376,
+      "rust_ms": 2.013922,
+      "ratio": 1.4143427600473106,
+      "expected_sha256": "454bd46365a912c6116f74b98f13b0460a9f563095189b50e95b6329f1dc03fb"
+    },
+    {
+      "workload": "features.matrix.12.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 24,
+      "encounter_ms": 2.3757,
+      "rust_ms": 1.680658,
+      "ratio": 1.4135535010692242,
+      "expected_sha256": "b5eab97689c2726bcee266d1cf7fe0324632b7586522996f135dd66ac2efa79d"
+    },
+    {
+      "workload": "kernels.histogram.512.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 2.232713,
+      "rust_ms": 1.582254,
+      "ratio": 1.411096448484251,
+      "expected_sha256": "380d1ba24de562dee02930163d7cbf42326ab94bb4fdbebc9a035c56caa9f7ca"
+    },
+    {
+      "workload": "kernels.histogram.4096.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 3.527989,
+      "rust_ms": 2.572839,
+      "ratio": 1.3712435951103041,
+      "expected_sha256": "ff401083548a69b5e1109abafac3a2ac6a68ccb91ce42b12a3b7001d58ac92eb"
+    },
+    {
+      "workload": "kernels.histogram.32.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 48,
+      "encounter_ms": 2.812428,
+      "rust_ms": 2.051593,
+      "ratio": 1.3708508461473596,
+      "expected_sha256": "cf6e677006212045d0eab0ec7a9bc8ab0d0e55ec9e5b47eed4c39c64f7160e9e"
+    },
+    {
+      "workload": "kernels.reduce.4096.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 1,
+      "encounter_ms": 3.393015,
+      "rust_ms": 2.490926,
+      "ratio": 1.362150059857258,
+      "expected_sha256": "6e9c38f0770ea20776cef071176c9e9b5d722d3770f31013b30ef8d6cd6f6a8a"
+    },
+    {
+      "workload": "features.exchange.32.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-exchange",
+      "operations": 1,
+      "encounter_ms": 2.710808,
+      "rust_ms": 2.008232,
+      "ratio": 1.3498480255269312,
+      "expected_sha256": "7bf942440381b7a52fac93464879751b10aecd534aff4bba5e04236ce9f96a48"
+    },
+    {
+      "workload": "features.exchange.3.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-exchange",
+      "operations": 24,
+      "encounter_ms": 3.466383,
+      "rust_ms": 2.651247,
+      "ratio": 1.3074538132433529,
+      "expected_sha256": "6d852708a3fb12bea47a875c8f8d96a074c69c01c3441a597368cde139f04a77"
+    },
+    {
+      "workload": "features.exchange.96.cold",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-exchange",
+      "operations": 1,
+      "encounter_ms": 3.979714,
+      "rust_ms": 3.089878,
+      "ratio": 1.287984185783387,
+      "expected_sha256": "f3411ac01844e44230d5623c78fd9b715fe82822e662de97d13c164211790a23"
+    },
+    {
+      "workload": "kernels.reduce.512.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 48,
+      "encounter_ms": 8.102548,
+      "rust_ms": 6.375813,
+      "ratio": 1.270825853895025,
+      "expected_sha256": "b4a34667a94175d73f19ef6f9ce80f01957991e4a25de108cd6d76b47643b53d"
+    },
+    {
+      "workload": "kernels.reduce.4096.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 48,
+      "encounter_ms": 54.281408,
+      "rust_ms": 42.888578,
+      "ratio": 1.2656378581728682,
+      "expected_sha256": "1239db9b5cf0459012214a400e21cfd5e47d474f8f487dc5ce75169f8459e6ad"
+    },
+    {
+      "workload": "kernels.histogram.512.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-kernel",
+      "operations": 48,
+      "encounter_ms": 9.040454,
+      "rust_ms": 7.327807,
+      "ratio": 1.2337189011664746,
+      "expected_sha256": "09823d12bd8ab198a31b4c9ac2ae84ddcdc80b62a8941393a2cc3291556a8821"
+    },
+    {
+      "workload": "features.exchange.32.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-exchange",
+      "operations": 24,
+      "encounter_ms": 14.623352,
+      "rust_ms": 12.733713,
+      "ratio": 1.148396543883155,
+      "expected_sha256": "f6f5ef5bedd011e0b77be137c253d5d4efd0a669fa06805defd16d8abb9db379"
+    },
+    {
+      "workload": "features.exchange.96.stream",
+      "encounter_runner": "encounter-hosted",
+      "rust_runner": "rust-exchange",
+      "operations": 24,
+      "encounter_ms": 39.352164,
+      "rust_ms": 36.011205,
+      "ratio": 1.0927755402797548,
+      "expected_sha256": "11ce349838ec5a5af368901cedd63548f6d7e2d74d82c335915a0d8e8c695730"
+    },
+    {
+      "workload": "service.source.stream-restart",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-service",
+      "operations": 65,
+      "encounter_ms": 107.919272,
+      "rust_ms": 105.598235,
+      "ratio": 1.0219798844175758,
+      "expected_sha256": "95885565973769bfac9457aed1e8c6327002eaa84f9f23104d59ebf6859ed65f"
+    },
+    {
+      "workload": "service.image.stream-restart",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-service",
+      "operations": 65,
+      "encounter_ms": 143.801005,
+      "rust_ms": 142.050757,
+      "ratio": 1.012321285975266,
+      "expected_sha256": "95885565973769bfac9457aed1e8c6327002eaa84f9f23104d59ebf6859ed65f"
+    },
+    {
+      "workload": "browser.form.12",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-browser",
+      "operations": 14,
+      "encounter_ms": 1832.902799,
+      "rust_ms": 1815.415282,
+      "ratio": 1.009632791556505,
+      "expected_sha256": "60d098f19753687c7cdacaa5fc54bba6172990713a7e86edd2d2eff8d61d6c16"
+    },
+    {
+      "workload": "browser.form.8",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-browser",
+      "operations": 10,
+      "encounter_ms": 1493.761165,
+      "rust_ms": 1489.298637,
+      "ratio": 1.0029963956785652,
+      "expected_sha256": "81adfc732e7e19255556f3f19c9136c15a66f6b10cdda5f5268fb44294a56895"
+    },
+    {
+      "workload": "service.image.restart",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-service",
+      "operations": 5,
+      "encounter_ms": 136.525788,
+      "rust_ms": 136.177285,
+      "ratio": 1.002559185990527,
+      "expected_sha256": "3bb623cfd1cbef544ca3c401ad1452c145abedb3eaab674d5862f3f17d0f7fe8"
+    },
+    {
+      "workload": "browser.form.3",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-browser",
+      "operations": 5,
+      "encounter_ms": 1076.565162,
+      "rust_ms": 1074.991133,
+      "ratio": 1.0014642251007293,
+      "expected_sha256": "25860101ab7067389c571fbeac4093d6ed03a07d65dac6c55b290a32aa1ab7eb"
+    },
+    {
+      "workload": "browser.form.1",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-browser",
+      "operations": 3,
+      "encounter_ms": 861.672329,
+      "rust_ms": 865.443603,
+      "ratio": 0.9956423804082355,
+      "expected_sha256": "71da5a1b7d6bfe85246a1b773aed322fec88c3b0947a42522ef37dd2281af1d8"
+    },
+    {
+      "workload": "service.source.restart",
+      "encounter_runner": "host-lifecycle",
+      "rust_runner": "rust-service",
+      "operations": 5,
+      "encounter_ms": 96.87263,
+      "rust_ms": 97.86534,
+      "ratio": 0.9898563679439524,
+      "expected_sha256": "3bb623cfd1cbef544ca3c401ad1452c145abedb3eaab674d5862f3f17d0f7fe8"
+    },
+    {
+      "workload": "assurance.acyclicity.cold",
+      "encounter_runner": "encounter-local-relb",
+      "rust_runner": "rust-proof",
+      "operations": 1,
+      "encounter_ms": 18.400808,
+      "rust_ms": 19.58214,
+      "ratio": 0.9396729877326994,
+      "expected_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "workload": "loader.empty",
+      "encounter_runner": "encounter-local-relb",
+      "rust_runner": "rust-proof",
+      "operations": 0,
+      "encounter_ms": 14.140908,
+      "rust_ms": 19.44291,
+      "ratio": 0.7273040918257606,
+      "expected_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "workload": "assurance.reachability.cold",
+      "encounter_runner": "encounter-local-relb",
+      "rust_runner": "rust-proof",
+      "operations": 1,
+      "encounter_ms": 17.947379,
+      "rust_ms": 24.88836,
+      "ratio": 0.7211153728088151,
+      "expected_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "workload": "assurance.reachability.batch64",
+      "encounter_runner": "encounter-local-relb",
+      "rust_runner": "rust-proof",
+      "operations": 64,
+      "encounter_ms": 309.21715,
+      "rust_ms": 498.703011,
+      "ratio": 0.6200426770633635,
+      "expected_sha256": "e7e896bfd919a246e170ee6dd318ddeff907c0db3663f6e1e3e8c61d26ecb109"
+    },
+    {
+      "workload": "assurance.acyclicity.batch64",
+      "encounter_runner": "encounter-local-relb",
+      "rust_runner": "rust-proof",
+      "operations": 64,
+      "encounter_ms": 81.018733,
+      "rust_ms": 219.73304,
+      "ratio": 0.3687143863298847,
+      "expected_sha256": "e7e896bfd919a246e170ee6dd318ddeff907c0db3663f6e1e3e8c61d26ecb109"
+    }
+  ],
+  "assurance_exact_budgets": [
+    {
+      "case": "test.dependencyGraph",
+      "entry": "test.dependencyGraph",
+      "cutoff": 41444,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "test.projectionSubjects",
+      "entry": "test.projectionSubjects",
+      "cutoff": 21488,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "test.projectionEdges",
+      "entry": "test.projectionEdges",
+      "cutoff": 40989,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "test.dependencyRanking",
+      "entry": "test.dependencyRanking",
+      "cutoff": 44957,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "test.dependencyTheorem",
+      "entry": "test.dependencyTheorem",
+      "cutoff": 20611,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "test.namedTheorems",
+      "entry": "test.namedTheorems",
+      "cutoff": 28942,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "test.reachability",
+      "entry": "test.reachability",
+      "cutoff": 46608,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "test.proofEquality",
+      "entry": "test.proofEquality",
+      "cutoff": 3662,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": true,
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "cli.graph",
+      "entry": "cli.main",
+      "cutoff": 21032,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": "{\"conclusion\":\"Acyclic\",\"forward\":{\"application\":[\"library\"],\"library\":[\"dataset\"]},\"prerequisiteOrder\":[\"dataset\",\"library\",\"application\"],\"projection\":{\"edges\":2,\"subjects\":3},\"subjects\":[\"application\",\"library\",\"dataset\"]}",
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "cli.theorem",
+      "entry": "cli.main",
+      "cutoff": 17253,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": "{\"proof\":{\"body\":{\"body\":{\"body\":{\"body\":{\"body\":{\"proof\":{\"argument\":{\"argument\":{\"name\":\"returning\",\"rule\":\"hypothesis\"},\"function\":{\"nodes\":[4],\"proof\":{\"argument\":{\"name\":\"outward\",\"rule\":\"hypothesis\"},\"function\":{\"nodes\":[4,5],\"proof\":{\"name\":\"path.append\",\"rule\":\"theorem\",\"statement\":{\"body\":{\"body\":{\"conclusion\":{\"body\":{\"conclusion\":{\"from\":0,\"kind\":\"path\",\"to\":2},\"kind\":\"implies\",\"premise\":{\"from\":1,\"kind\":\"path\",\"to\":2}},\"kind\":\"forall\",\"node\":2},\"kind\":\"implies\",\"premise\":{\"from\":0,\"kind\":\"path\",\"to\":1}},\"kind\":\"forall\",\"node\":1},\"kind\":\"forall\",\"node\":0}},\"rule\":\"at\"},\"rule\":\"apply\"},\"rule\":\"at\"},\"rule\":\"apply\"},\"function\":{\"nodes\":[4,4],\"proof\":{\"from\":0,\"motive\":{\"kind\":\"less\",\"lower\":{\"kind\":\"rank\",\"node\":1},\"upper\":{\"kind\":\"rank\",\"node\":0}},\"rule\":\"pathInduction\",\"single\":{\"argument\":{\"name\":\"edge\",\"rule\":\"hypothesis\"},\"function\":{\"nodes\":[0,1],\"proof\":{\"name\":\"ranking\",\"rule\":\"hypothesis\"},\"rule\":\"at\"},\"rule\":\"apply\"},\"step\":{\"lower\":{\"name\":\"ih\",\"rule\":\"hypothesis\"},\"rule\":\"lessTrans\",\"upper\":{\"argument\":{\"name\":\"edge\",\"rule\":\"hypothesis\"},\"function\":{\"nodes\":[0,3],\"proof\":{\"name\":\"ranking\",\"rule\":\"hypothesis\"},\"rule\":\"at\"},\"rule\":\"apply\"}},\"to\":1,\"via\":3},\"rule\":\"at\"},\"rule\":\"apply\"},\"rule\":\"lessIrrefl\"},\"name\":\"returning\",\"premise\":{\"from\":5,\"kind\":\"path\",\"to\":4},\"rule\":\"impIntro\"},\"name\":\"outward\",\"premise\":{\"from\":4,\"kind\":\"path\",\"to\":5},\"rule\":\"impIntro\"},\"node\":5,\"rule\":\"allIntro\"},\"node\":4,\"rule\":\"allIntro\"},\"name\":\"ranking\",\"premise\":{\"body\":{\"body\":{\"conclusion\":{\"kind\":\"less\",\"lower\":{\"kind\":\"rank\",\"node\":1},\"upper\":{\"kind\":\"rank\",\"node\":0}},\"kind\":\"implies\",\"premise\":{\"from\":0,\"kind\":\"edge\",\"to\":1}},\"kind\":\"forall\",\"node\":1},\"kind\":\"forall\",\"node\":0},\"rule\":\"impIntro\"},\"statement\":{\"conclusion\":{\"body\":{\"body\":{\"conclusion\":{\"conclusion\":{\"kind\":\"false\"},\"kind\":\"implies\",\"premise\":{\"from\":5,\"kind\":\"path\",\"to\":4}},\"kind\":\"implies\",\"premise\":{\"from\":4,\"kind\":\"path\",\"to\":5}},\"kind\":\"forall\",\"node\":5},\"kind\":\"forall\",\"node\":4},\"kind\":\"implies\",\"premise\":{\"body\":{\"body\":{\"conclusion\":{\"kind\":\"less\",\"lower\":{\"kind\":\"rank\",\"node\":1},\"upper\":{\"kind\":\"rank\",\"node\":0}},\"kind\":\"implies\",\"premise\":{\"from\":0,\"kind\":\"edge\",\"to\":1}},\"kind\":\"forall\",\"node\":1},\"kind\":\"forall\",\"node\":0}}}",
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "cli.reachability",
+      "entry": "cli.main",
+      "cutoff": 24032,
+      "at_cutoff": {
+        "exit": 0,
+        "reply": {
+          "value": "{\"paths\":[{\"from\":\"application\",\"kind\":\"path\",\"to\":\"library\"},{\"from\":\"application\",\"kind\":\"path\",\"to\":\"dataset\"}],\"subject\":\"application\",\"subjects\":[\"application\",\"library\",\"dataset\"]}",
+          "fuel": 0
+        }
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "cli.invalid-mode",
+      "entry": "cli.main",
+      "cutoff": 11,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "Expected theorem, graph, or reachability.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "probe.cycle",
+      "entry": "probe.cycle",
+      "cutoff": 20655,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "Dependency cycle prevents prerequisite ordering.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "probe.rank",
+      "entry": "probe.rank",
+      "cutoff": 128,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "Acyclicity proof must rank each prerequisite before its subject.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "probe.reachability",
+      "entry": "probe.reachability",
+      "cutoff": 20790,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "Expected a declared subject for reachability.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "probe.omittedEdge",
+      "entry": "probe.omittedEdge",
+      "cutoff": 21153,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "REL projection dropped forward edge application -> dataset.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "probe.forgedPath",
+      "entry": "probe.forgedPath",
+      "cutoff": 20842,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "Reachability witness cites an undeclared edge.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "probe.theorem",
+      "entry": "probe.theorem",
+      "cutoff": 371,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "Expected the general acyclicity theorem.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "case": "probe.forwardReference",
+      "entry": "probe.forwardReference",
+      "cutoff": 8428,
+      "at_cutoff": {
+        "exit": 1,
+        "reason": "Unknown or unchecked theorem.",
+        "stdout_empty": true
+      },
+      "one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    }
+  ],
+  "assurance_batch_budgets": [
+    {
+      "proof": "acyclicity",
+      "size": 64,
+      "cutoff_per_proof": 20611,
+      "at_varied_budget": "expected 64 results and remaining fuel",
+      "last_proof_one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    },
+    {
+      "proof": "reachability",
+      "size": 64,
+      "cutoff_per_proof": 46608,
+      "at_varied_budget": "expected 64 results and remaining fuel",
+      "last_proof_one_below": {
+        "exit": 1,
+        "reason": "meter-exhausted",
+        "stdout_empty": true
+      }
+    }
+  ]
+}
