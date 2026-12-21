@@ -214,3 +214,21 @@ fn deferred_record_reference_keeps_path_errors_and_fuel() -> Result<()> {
     assert_eq!(record.into_value(), json!({"row":{"name":"first"},"flag":true}));
     Ok(())
 }
+
+#[test]
+fn version_one_call_preserves_bindings_in_the_caller() -> Result<()> {
+    let source = r#"process-module "temple/surface-process-module/1"
+
+process main:
+  call prepare
+  let result = $input.bindingKey
+
+process prepare:
+  let input = $eventInput
+  let result = true
+"#;
+    let mut meter = Meter::new(1000);
+    let programme = Programme::admit(&[source.to_owned()], "main", &BTreeSet::new(), &mut meter)?;
+    assert_eq!(programme.run("main", json!({"bindingKey": "retained"}), &mut meter)?, json!("retained"));
+    Ok(())
+}

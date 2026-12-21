@@ -1175,12 +1175,7 @@ impl Programme {
                 }
                 Step::Call(name) => {
                     let steps = self.steps.get(name).ok_or_else(|| fail("missing-process"))?;
-                    // A process call is a function boundary: it may read caller inputs, but only its result returns.
-                    let mut scope = env.clone();
-                    self.execute(steps, &mut scope, meter, depth + 1, name, &[])?;
-                    if let Some(result) = scope.get("result") {
-                        env.insert("result".to_owned(), result.clone());
-                    }
+                    self.execute(steps, env, meter, depth + 1, name, &[])?;
                 }
                 Step::Each { items, item, body } => {
                     let values = bind_value(items, env, meter, Some(&invoke))?;
