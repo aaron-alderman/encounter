@@ -53,6 +53,7 @@ mod evaluation_surface;
 mod evaluation_replay;
 mod http;
 mod http_client;
+mod native_library;
 mod gateway;
 mod google_identity;
 mod google_identity_custody;

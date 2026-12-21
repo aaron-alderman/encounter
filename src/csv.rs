@@ -1,9 +1,18 @@
 // Bounded UTF-8 CSV parsing. Mapping, normalization and validation belong to the caller.
 use crate::{Result, fail};
-use serde_json::{Value, json};
+use serde_json::{Map, Value};
+#[cfg(test)]
+use serde_json::json;
 
 #[derive(PartialEq)]
 enum Field { Start, Plain, Quoted, Closed }
+
+fn row(line: u64, cells: Vec<Value>) -> Value {
+    let mut row = Map::with_capacity(2);
+    row.insert("line".to_owned(), Value::from(line));
+    row.insert("cells".to_owned(), Value::Array(cells));
+    Value::Object(row)
+}
 
 pub fn read(source: &str) -> Result<Value> {
     if source.len() > 24 * 1024 { return Err(fail("CSV: File exceeds 24 KiB.")); }
@@ -26,14 +35,14 @@ pub fn read(source: &str) -> Result<Value> {
         match ch {
             '"' if field == Field::Start => field = Field::Quoted,
             ',' | '\n' | '\r' => {
-                cells.push(std::mem::take(&mut value));
+                cells.push(Value::String(std::mem::take(&mut value)));
                 if cells.len() > 16 { return Err(fail(format!("CSV line {start_line}: Too many columns."))); }
                 field = Field::Start;
                 if ch != ',' {
                     if ch == '\r' && input.next() != Some('\n') {
                         return Err(fail(format!("CSV line {line}: Expected CRLF.")));
                     }
-                    rows.push(json!({"line":start_line,"cells":std::mem::take(&mut cells)}));
+                    rows.push(row(start_line, std::mem::take(&mut cells)));
                     if rows.len() > 101 { return Err(fail("CSV: Too many rows.")); }
                     line += 1;
                     start_line = line;
@@ -46,11 +55,11 @@ pub fn read(source: &str) -> Result<Value> {
     }
     if field == Field::Quoted { return Err(fail(format!("CSV line {start_line}: Unclosed quote."))); }
     if field != Field::Start || !cells.is_empty() {
-        cells.push(value);
+        cells.push(Value::String(value));
         if rows.len() >= 101 || cells.len() > 16 { return Err(fail("CSV: Too many rows or columns.")); }
-        rows.push(json!({"line":start_line,"cells":cells}));
+        rows.push(row(start_line, cells));
     }
-    Ok(json!(rows))
+    Ok(Value::Array(rows))
 }
 
 #[cfg(test)]

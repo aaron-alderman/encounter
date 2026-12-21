@@ -1,0 +1,3 @@
+("open", "status", "active")
+("closed", "status", "inactive")
+("hold", "status", "inactive")

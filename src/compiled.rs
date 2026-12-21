@@ -1,6 +1,6 @@
 // Canonical instruction representation for the exact, pinned runtime.
 // This codec is internal to the verified application-image loader.
-use super::{Expr, Meter, Programme, Step, callees, operator_arity};
+use super::{Expr, Meter, Programme, Step, callees, operator_arity, source_v2};
 use crate::{Result, fail};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
@@ -75,7 +75,12 @@ fn read_expression(node: &Value, depth: usize) -> Result<Expr> {
         ("apply", [op, args]) => {
             let op = text(op)?;
             let args = array(args)?;
-            if !operator_arity(op, args.len()) {
+            let valid = match op {
+                source_v2::INVOKE => args.len() == 2,
+                source_v2::CALCULATE => args.len() == 3,
+                _ => operator_arity(op, args.len()),
+            };
+            if !valid {
                 return Err(fail(format!("invalid compiled operator {op}")));
             }
             Ok(Expr::Apply(op.to_owned(), args.iter()

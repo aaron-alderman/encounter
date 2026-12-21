@@ -983,7 +983,7 @@ pub(crate) fn compile(declaration: &Facts, source: &str) -> Result<(Vec<u8>, Str
         let body = processes.get(process).ok_or_else(|| fail(format!("{file}: missing browser Wasm process {process}")))?;
         let header = format!("process {process}:");
         let line = source.lines().position(|line| line.trim() == header).unwrap_or_default() + 1;
-        let steps = block(body, &mut 0, 2, false)
+        let steps = block(body, &mut 0, 2, false, false)
             .map_err(|error| fail(format!("{file}:{line}: {process}: {error}")))?;
         let entry = BrowserFunction {export: (!private).then_some(name), process, line, params, output: result, steps};
         if private && entry.helper_result().is_none() {

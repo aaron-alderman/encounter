@@ -4,6 +4,7 @@ use std::{
     collections::BTreeMap,
     io::{self, BufRead, BufReader, Read, Write},
     net::{Ipv4Addr, TcpListener, TcpStream},
+    os::fd::AsRawFd,
     sync::{Arc, atomic::{AtomicBool, Ordering}},
     thread,
     time::{Duration, Instant},
@@ -523,7 +524,12 @@ fn serve_loop(port: u16, require_loopback_host: bool, tick: impl Fn(), handle: i
         let mut stream = match listener.accept() {
             Ok((stream, _)) => stream,
             Err(error) if error.kind() == io::ErrorKind::WouldBlock => {
-                thread::sleep(Duration::from_millis(20));
+                let mut ready = libc::pollfd { fd: listener.as_raw_fd(), events: libc::POLLIN, revents: 0 };
+                // Wake on connections while keeping the existing idle tick interval.
+                if unsafe { libc::poll(&mut ready, 1, 20) } < 0 {
+                    let error = io::Error::last_os_error();
+                    if error.kind() != io::ErrorKind::Interrupted { return Err(error.into()); }
+                }
                 continue;
             }
             Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,

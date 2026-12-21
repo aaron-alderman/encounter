@@ -135,12 +135,10 @@ pub fn regex_port(name: &str, args: &Value, meter: &mut Meter) -> Result<Value> 
     let subject = text("value")?;
     let pattern = text("pattern")?;
     let flags = args["flags"].as_str().unwrap_or_default();
+    if name == "text.matches" { return regex_matches(subject, pattern, flags, meter); }
     meter.charge(subject.len().saturating_add(pattern.len()))?;
     let re = regex(pattern, flags, name == "text.split" && subject.len() > 40_000)?;
     let bytes = subject.as_bytes();
-    if name == "text.matches" {
-        return Ok(json!(re.find(bytes)?.is_some_and(|m| !flags.contains('y') || m.start() == 0)));
-    }
     let mut found = Vec::new();
     let mut output = String::new();
     let mut previous = 0;
@@ -190,6 +188,17 @@ pub fn regex_port(name: &str, args: &Value, meter: &mut Meter) -> Result<Value> 
         "text.split" => { found.push(json!(&subject[previous..])); Value::Array(found) }
         _ => Value::Array(found),
     })
+}
+
+pub(crate) fn regex_matches(subject: &str, pattern: &str, flags: &str, meter: &mut Meter) -> Result<Value> {
+    meter.charge(subject.len().saturating_add(pattern.len()))?;
+    if pattern == "^[a-z][a-z0-9-]*$" && flags.is_empty() && subject.len() <= 4096 {
+        let mut chars = subject.strip_suffix('\n').unwrap_or(subject).bytes();
+        return Ok(Value::Bool(chars.next().is_some_and(|b| b.is_ascii_lowercase())
+            && chars.all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')));
+    }
+    let re = regex(pattern, flags, false)?;
+    Ok(Value::Bool(re.find(subject.as_bytes())?.is_some_and(|m| !flags.contains('y') || m.start() == 0)))
 }
 
 fn replace(output: &mut String, replacement: &str, subject: &str, start: usize, end: usize, groups: &[Option<&str>]) -> Result<()> {
@@ -252,8 +261,12 @@ pub fn format_number(value: &Value, digits: &Value) -> Result<Value> {
 
 pub fn parse_number(value: &Value, radix: Option<&Value>) -> Value {
     let number = if let Some(radix) = radix {
-        let raw = crate::process::js_string(value);
-        let mut text = raw.trim_start_matches(crate::process::js_space);
+        let raw;
+        let source = if let Some(source) = value.as_str() { source } else {
+            raw = crate::process::js_string(value);
+            &raw
+        };
+        let mut text = source.trim_start_matches(crate::process::js_space);
         let negative = text.starts_with('-');
         if let Some(unsigned) = text.strip_prefix(['+', '-']) { text = unsigned; }
         let mut radix = numeric_input(radix) as u32;

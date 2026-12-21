@@ -297,7 +297,7 @@ impl Session {
         };
         let entry = string(args, "entry")?;
         let App::Surface(image) = &self.application else { return Err(refusal()); };
-        let mut locals: Env = image.child_bindings.iter().filter_map(|key| env.get(key).map(|value| (key.clone(), Rc::clone(value)))).collect();
+        let mut locals: Env = image.child_bindings.iter().filter_map(|key| env.get(key).map(|value| (key.clone(), value.clone()))).collect();
         locals.insert("model".to_owned(), Rc::new(args["model"].clone()));
         programme.run_child(entry, args["input"].clone(), locals, meter, depth)
     }

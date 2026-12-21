@@ -13,8 +13,33 @@ pub struct Application {
     sources: Vec<String>,
     catalogue: Value,
     entries: Vec<String>,
+    browser_styles_entry: Option<String>,
+    pub(crate) browser_styles_phase: Option<StylesPhase>,
     grants: BTreeSet<String>,
     datasets: BTreeMap<String, Dataset>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum StylesPhase {
+    Build,
+    Boot,
+}
+
+impl StylesPhase {
+    pub(crate) fn parse(value: &str) -> Result<Self> {
+        match value {
+            "build" => Ok(Self::Build),
+            "boot" => Ok(Self::Boot),
+            _ => Err(fail("browserStylesPhase must be build or boot")),
+        }
+    }
+
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Self::Build => "build",
+            Self::Boot => "boot",
+        }
+    }
 }
 
 struct Dataset {
@@ -137,6 +162,12 @@ impl Application {
         }
         let state_profile = facts.one(app, "stateProfile")?.to_owned();
         let entries = facts.values(app, "entry");
+        let browser_styles_entry = optional(&facts, app, "browserStylesEntry")?;
+        if browser_styles_entry.is_some_and(|name| !entries.contains(&name)) {
+            return Err(fail("browserStylesEntry must name a declared entry"));
+        }
+        let browser_styles_phase = optional(&facts, app, "browserStylesPhase")?
+            .map(StylesPhase::parse).transpose()?;
         let modules = facts.values(app, "module");
         if state_profile.is_empty() || entries.is_empty() || modules.is_empty() {
             return Err(fail("application requires a state profile, modules, and entries"));
@@ -176,7 +207,7 @@ impl Application {
         for [subject, property, _] in &facts.0 {
             let valid = if subject == app {
                 matches!(property.as_str(), "contract" | "stateProfile" | "entry" | "module" | "grant" |
-                    "dataSource" | "dataFormat" | "dataSha256" | "dataset")
+                    "dataSource" | "dataFormat" | "dataSha256" | "dataset" | "browserStylesEntry" | "browserStylesPhase")
             } else {
                 subject.strip_prefix("data.").is_some_and(|name| !name.is_empty() && datasets.contains_key(name))
                     && matches!(property.as_str(), "source" | "format" | "sha256")
@@ -209,7 +240,7 @@ impl Application {
         let basis = rel::hash(serde_json::to_vec(&identity)?);
         Ok(Self {
             state_profile, basis, sources, catalogue:Value::Array(catalogue), entries: entries.into_iter().map(str::to_owned).collect(),
-            grants, datasets,
+            grants, datasets, browser_styles_entry: browser_styles_entry.map(str::to_owned), browser_styles_phase,
         })
     }
 
@@ -227,17 +258,46 @@ impl Application {
         Ok(programme)
     }
 
-    pub(crate) fn browser_styles_entry(&self) -> &'static str {
-        if self.has_entry("ui.presentationStyles") { "ui.presentationStyles" } else { "ui.styles" }
+    pub(crate) fn uses_native_startup(&self) -> bool {
+        self.browser_styles_phase.is_some() || self.browser_styles_entry.is_some()
     }
 
-    pub(crate) fn bind_browser(&self, programme: &mut Programme) -> Result<()> {
-        let entries = ["app.newSession", "app.request", self.browser_styles_entry()];
-        if entries.iter().any(|entry| !self.has_entry(entry)) {
+    pub(crate) fn has_browser_abi(&self) -> bool {
+        self.has_entry("app.newSession") && self.has_entry("app.request")
+    }
+
+    pub(crate) fn browser_styles_entry(&self) -> &str {
+        self.browser_styles_entry.as_deref().unwrap_or_else(|| {
+            if self.has_entry("ui.presentationStyles") { "ui.presentationStyles" } else { "ui.styles" }
+        })
+    }
+
+    pub(crate) fn resolved_browser_styles_entry(&self) -> Result<&str> {
+        if let Some(entry) = &self.browser_styles_entry {
+            return Ok(entry);
+        }
+        match (self.has_entry("ui.styles"), self.has_entry("ui.presentationStyles")) {
+            (true, false) => Ok("ui.styles"),
+            (false, true) => Ok("ui.presentationStyles"),
+            _ => Err(fail("native browser application requires browserStylesEntry or exactly one standard stylesheet entry")),
+        }
+    }
+
+    pub(crate) fn render_browser_styles(&self, programme: &Programme, entry: &str, meter: &mut Meter) -> Result<String> {
+        programme.run(entry, Value::Null, meter)?
+            .as_str().map(str::to_owned).ok_or_else(|| fail("expected stylesheet text"))
+    }
+
+    pub(crate) fn bind_browser_entry(&self, programme: &mut Programme, entry: &str) -> Result<()> {
+        if !self.has_browser_abi() || !self.has_entry(entry) {
             return Err(fail("expected the browser application entry points"));
         }
         self.bind_data(programme);
         Ok(())
+    }
+
+    pub(crate) fn bind_browser(&self, programme: &mut Programme) -> Result<()> {
+        self.bind_browser_entry(programme, self.browser_styles_entry())
     }
 
     pub(crate) fn declared_entries(&self) -> &[String] { &self.entries }

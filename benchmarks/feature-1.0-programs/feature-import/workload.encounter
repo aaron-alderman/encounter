@@ -1,0 +1,6 @@
+process-module "temple/surface-process-module/2"
+
+process cli.main:
+  let input = port json.parse { text = at(eventInput, 0) }
+  let result = intake.import(input.csv)
+
